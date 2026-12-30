@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>قوائم الصيدلية</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f2f9c">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';worker-src 'self';manifest-src 'self';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com data:;img-src 'self' blob: data: https://cexezwsiwabmdojnezgm.supabase.co;connect-src 'self' https://cexezwsiwabmdojnezgm.supabase.co;base-uri 'none';form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10132b);--ink:light-dark(#14183a,#eef0ff);--mut:light-dark(#565b7c,#a9aed0);--line:light-dark(#d9dbe8,#30355c);--blue:light-dark(#1f2f9c,#8fa0ff);--head:light-dark(#1f2f9c,#1a2464);--onb:light-dark(#fff,#10132b);--pink:light-dark(#ffdfe6,#43223a);--red:light-dark(#c4122f,#ff8494);--soft:light-dark(#f4f5fb,#191d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.25;margin:0}
+h1{font-size:clamp(24px,4vw,34px)}h2{font-size:22px}h3{font-size:17px}p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--head);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:20px 12px}
+nav{display:flex;gap:4px;overflow-x:auto}
+@media(max-width:480px){nav{gap:0!important}nav a{padding-inline:8px!important;font-size:14px}}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px 8px 0 0;font-weight:600;flex:none}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding-block:24px 110px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:500}
+button:hover{border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}
+.pri{background:var(--blue);color:var(--onb);border-color:var(--blue)}
+.staff .adm{display:none!important}.staff .mon button{grid-template-rows:auto}.out{background:none;border-color:#ffffff66}
+header .pri{background:#fff;color:#1f2f9c;border-color:#fff}
+.lk{border:0;background:none;padding:0;color:var(--blue);text-align:start;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.dan{color:var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}header :focus-visible{outline-color:#fff}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--blue);vertical-align:middle;margin:0}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}label>*{color:var(--ink);font-size:16px}
+label.ck{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:16px}
+.note{background:var(--pink);padding:12px 16px;border-radius:8px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.flt select{padding-inline:10px 4px}.row.sp{justify-content:space-between;align-items:center}
+.flt{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin-block:16px}
+.f3{grid-template-columns:2fr 1fr 1fr}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:14px}
+.mon button{padding:0;display:grid;grid-template-rows:96px auto;overflow:hidden;background:var(--soft);border-color:transparent;font-size:13px;line-height:1.3}
+.mon i{display:flex;flex-direction:column;justify-content:flex-end}.mon i b{display:block;background:var(--blue)}.mon i u{display:block;background:var(--red)}
+.mon span{padding:6px 2px}.mon .on{border:2px solid var(--blue);background:var(--pink)}
+.key{font-size:14px;color:var(--mut);margin-top:8px}.key b{display:inline-block;width:12px;height:12px;margin-inline:0 6px;vertical-align:-1px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:2px solid var(--ink);margin-block:18px}
+.figs div{padding:12px 14px}.figs div+div{border-inline-start:1px solid var(--line)}
+.figs strong{display:block;font:700 clamp(19px,2.6vw,28px)/1.25 Alexandria,sans-serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mut)}.figs .hot{background:var(--pink)}.figs .hot span{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:start;font-size:14px;font-weight:500;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.g td{background:var(--soft);font-weight:600}.g td span{display:inline-block;color:var(--mut);font-weight:400;margin-inline-start:12px}
+.st{display:inline-block;font-size:14px;padding:1px 10px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.st.paid{background:var(--blue);color:var(--onb);border-color:var(--blue)}.st.part{background:var(--pink);border-color:var(--pink)}.st.no{color:var(--red);border-color:var(--red)}
+small{color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}.scroll td,.scroll th{white-space:nowrap}
+.empty{background:var(--pink);border-radius:12px;padding:clamp(28px,6vw,64px) 20px;text-align:center;display:grid;gap:14px;justify-items:center}
+.empty p{max-width:52ch}
+.bars{display:grid;gap:10px;margin-top:12px}.bars>div{display:grid;grid-template-columns:minmax(0,10em) 1fr auto;gap:12px;align-items:center}
+.bars i{display:flex;height:22px;background:var(--soft)}.bars i b{background:var(--blue)}.bars i u{background:var(--red)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+.bar{position:sticky;bottom:0;background:var(--head);color:#fff;border-radius:12px 12px 0 0;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.bar button{color:var(--ink)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:8px}
+#login{min-height:100dvh;display:grid;place-items:center;max-width:460px}#lf{display:grid;gap:14px;width:100%}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:0;width:min(1120px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto}
+dialog::backdrop{background:#080a1cb3}
+dialog.sm{width:min(560px,calc(100vw - 20px))}
+.dh{padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.db{padding:18px 20px;display:grid;gap:14px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.ed.np{grid-template-columns:1fr}
+.pics{background:var(--soft);max-height:74dvh;overflow:auto;padding:10px}.pics img{width:100%;display:block;margin-bottom:8px;cursor:zoom-in}.pics img.z{width:230%;max-width:none;cursor:zoom-out}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.it{display:grid;grid-template-columns:minmax(0,3fr) repeat(2,minmax(0,.8fr)) minmax(0,1.3fr) minmax(0,1.5fr) 44px;gap:6px;margin-bottom:6px}.it input{padding:6px 8px}.it button{padding:0}
+.it.rt{grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1.3fr) 44px}
+.best td{background:var(--soft)}
+.it.hit input{background:var(--pink);border-color:var(--red)}
+.ih{font-size:13px;color:var(--mut)}
+.df{display:flex;gap:10px;align-items:center;border:1px dashed var(--mut);border-radius:8px;padding:8px 12px;flex-wrap:wrap}.df>span{flex:1 1 200px;overflow-wrap:anywhere}
+.warn{color:var(--red);font-weight:500}
+#toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;border:0}
+.drag{outline:4px dashed var(--red);outline-offset:-10px}
+@media(max-width:800px){.staff .mon button{grid-template-rows:auto!important}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.flt>:first-child{grid-column:1/-1}.ed{grid-template-columns:1fr}.pics{max-height:34dvh}.two{grid-template-columns:1fr}.mon{grid-template-columns:repeat(6,minmax(0,1fr))}.mon button{grid-template-rows:54px auto}.figs{grid-template-columns:1fr 1fr}.figs div:nth-child(3){border-inline-start:0}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 4px}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:14px}.stack td.full,.stack .g td{grid-column:1/-1}.stack .g{padding:0}.stack .g td{padding:8px 10px}.stack td:empty{display:none}
+.it{grid-template-columns:repeat(4,minmax(0,1fr)) 44px;border-bottom:1px solid var(--line);padding-bottom:8px}.it input:first-child{grid-column:1/-1}.it.rt{grid-template-columns:1fr 1fr 44px}.ih{display:none}.bars>div{grid-template-columns:minmax(0,7em) 1fr auto;gap:8px;font-size:14px}}
+</style></head><body>
+<section id="login" class="w" hidden><form id="lf"><h1>قوائم الصيدلية</h1><p id="lt">سجّل دخولك بالحساب اللي انطاك ياه المدير.</p>
+<label id="lc" hidden>رمز الإعداد<input id="lcode" autocomplete="off" dir="ltr"></label><label id="ln" hidden>اسمك<input id="lname" autocomplete="name"></label>
+<label>اسم المستخدم<input id="luser" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr"></label><label>كلمة السر<input id="lpass" type="password" autocomplete="current-password" dir="ltr"></label>
+<p id="le" class="warn" role="alert"></p><button class="pri" id="lb">دخول</button></form></section>
+<div id="app" hidden><header><div class="w"><div class="top"><h1>قوائم الصيدلية</h1><div class="row"><button class="pri" id="up">رفع قوائم</button><button class="out" id="lo">خروج</button></div></div>
+<nav><a href="#invoices">القوائم</a><a href="#items">بحث المواد</a><a href="#payments">الجرد والتسديد</a><a href="#stats" class="adm">الإحصائيات</a><a href="#staff" class="adm">الموظفين</a></nav></div></header>
+<main class="w">
+<div id="msg"></div><div id="queue"></div>
+<section id="v-invoices">
+ <div class="empty" id="zero" hidden><h2>ابدأ بأول قائمة</h2><p>صوّر القائمة أو اختار ملف PDF، واكتب بياناتها يم الصورة.</p><div class="row"><button class="pri" id="zup">رفع قوائم</button><button id="zman">إدخال يدوي</button><button id="zdemo">تجربة ببيانات مثال</button></div></div>
+ <div id="inv">
+  <div class="row sp"><h2>قوائم سنة <span id="ytxt"></span></h2><div class="row"><select id="year" aria-label="السنة" style="width:auto"></select><button id="man">إدخال يدوي</button><button id="xinv" class="adm">تصدير Excel</button></div></div>
+  <div class="mon" id="mon"></div><p class="key"><span class="adm"><b style="background:var(--blue)"></b>مسدد &nbsp; <b style="background:var(--red)"></b>باقي — </span>اضغط على الشهر للفرز</p>
+  <div class="flt"><input id="q" type="search" placeholder="بحث: مذخر، رقم قائمة، تسلسل، مادة" aria-label="بحث"><select id="fs" aria-label="المذخر"></select>
+  <select id="ft" aria-label="الحالة"><option value="">كل الحالات</option><option value="open">باقي عليها مبلغ</option><option value="paid">مسددة</option><option value="late">فات موعدها</option><option value="un">غير مدققة</option></select>
+  <select id="fo" aria-label="الترتيب"><option value="date">الأحدث أولاً</option><option value="old">الأقدم أولاً</option><option value="serD">التسلسل: من الأعلى</option><option value="ser">التسلسل: من الأقل</option><option value="amt">المبلغ الأعلى</option><option value="rest">الباقي الأعلى</option></select>
+  <select id="fg" aria-label="التجميع"><option value="m">حسب الشهر</option><option value="s">حسب المذخر</option><option value="">بدون تجميع</option></select></div>
+  <div id="list"></div></div>
+</section>
+<section id="v-items" hidden><h2>بحث عن مادة</h2><p style="margin-block:6px 12px"><small>اكتب اسم المادة أو جزء منه، ويطلعلك بأي قائمة موجودة ورقمها.</small></p>
+ <div class="flt f3"><input id="iq" type="search" placeholder="مثلاً: panadol 500" aria-label="اسم المادة" autocomplete="off"><select id="is" aria-label="المذخر"></select><select id="io" aria-label="الترتيب"><option value="new">الأحدث أولاً</option><option value="low">الأرخص أولاً</option><option value="exp">الأقرب نفاذاً</option></select></div><div id="ires"></div></section>
+<section id="v-payments" hidden></section>
+<section id="v-staff" hidden><h2>الموظفين</h2><div id="sl" style="margin-top:14px"></div>
+ <form id="sf" style="margin-top:28px;display:grid;gap:12px;max-width:640px"><h3>إضافة موظف</h3><div class="f2"><label>الاسم<input id="sn" autocomplete="off"></label><label>اسم المستخدم (إنكليزي)<input id="su" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"></label></div><label>كلمة السر (8 أحرف أو أكثر)<input id="sp" autocomplete="new-password" dir="ltr"></label><p><small>انطي الموظف الرابط واسم المستخدم وكلمة السر. يكدر يضيف ويعدل القوائم ويسجل الدفعات والمرتجعات، وما يكدر يحذف.</small></p><button class="pri">إضافة الموظف</button></form>
+ <h3 style="margin-top:32px">آخر الحركات</h3><div id="sg"></div></section>
+<section id="v-stats" hidden><div class="row sp"><h2 id="stt"></h2><div class="row"><select id="sy" aria-label="السنة" style="width:auto"></select><select id="sm" aria-label="الشهر" style="width:auto"></select><select id="ss" aria-label="المذخر" style="width:auto;max-width:220px"></select></div></div><div id="sbody"></div></section>
+<footer class="adm"><h3>النسخة الاحتياطية</h3><p id="bk"></p><div class="row"><button id="bx">تنزيل نسخة Excel</button><button id="br">استرجاع من نسخة</button><input type="file" id="bf" accept=".xlsx" hidden></div></footer>
+</main>
+</div>
+<dialog id="dup" class="sm"><div class="dh"><h2>رفع قوائم</h2><button data-x>إغلاق</button></div><div class="db"><label class="ck"><input type="checkbox" id="one">كل الصور صفحات لقائمة وحدة</label><input type="file" id="file" multiple accept="image/*,.pdf" hidden><button class="pri" id="pick">اختيار صور أو ملفات</button><p><small>صور أو PDF. تفتحلك صورة القائمة وتكتب بياناتها يمها، وما ينحفظ شي قبل ما تضغط حفظ.</small></p></div></dialog>
+<dialog id="ded"></dialog><dialog id="dpay" class="sm"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/supabase.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
